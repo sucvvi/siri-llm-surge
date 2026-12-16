@@ -1,0 +1,254 @@
+#!name = Siri 大模型（仅编译发布版）
+#!desc = 把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。\n支持 Grok / Claude / GPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。\n密钥和模型名可以在模块参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。\n状态看 Surge 的面板。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16 08:21:14
+#!version = 1.6.2
+#!arguments = Provider:"grok",GrokKey:"",GrokModel:"grok-4.7",ClaudeKey:"",ClaudeModel:"claude-sonnet-5-5",OpenAIKey:"",OpenAIModel:"gpt-6-luna",GeminiKey:"",GeminiModel:"gemini-3.5-flash-lite",DeepSeekKey:"",DeepSeekModel:"deepseek-flash",RelayURL:"",RelayKey:"",RelayModel:"",RelayFormat:"openai",ImageProvider:"",ImageModel:"",SystemPrompt:"",ComposePrompt:"",VisionPrompt:"",MaxTokens:"",Timeout:"60",Policy:"",AccountText:"{model} · {balance}",EnableChat:"1",EnableCompose:"1",EnableVision:"1",EnableAccount:"1",LogLevel:"WARN"
+#!arguments-desc = Provider: [对话] 现在用哪一家\n    ├ grok: Grok（xAI）\n    ├ claude: Claude（Anthropic）\n    ├ openai: GPT（OpenAI）\n    ├ gemini: Gemini（Google）\n    ├ deepseek: DeepSeek\n    └ relay: 普通中转（OpenAI 兼容）\n想换一家，只改这一项。\n\nGrokKey: [Grok] 密钥\n在官方开发者平台创建，网页版的订阅登录不能用。\n\nGrokModel: [Grok] 模型名称\n改成你的账号能用的模型。\n\nClaudeKey: [Claude] 密钥\n在官方开发者平台创建，网页版的订阅登录不能用。\n\nClaudeModel: [Claude] 模型名称\n改成你的账号能用的模型。\n\nOpenAIKey: [GPT] 密钥\n在官方开发者平台创建，网页版的订阅登录不能用。\n\nOpenAIModel: [GPT] 模型名称\n改成你的账号能用的模型。\n\nGeminiKey: [Gemini] 密钥\n在官方开发者平台创建，网页版的订阅登录不能用。\n\nGeminiModel: [Gemini] 模型名称\n改成你的账号能用的模型。\n\nDeepSeekKey: [DeepSeek] 密钥\n在官方开发者平台创建，网页版的订阅登录不能用。\n\nDeepSeekModel: [DeepSeek] 模型名称\n改成你的账号能用的模型。\n\nRelayURL: [中转] 地址\n写到 /v1 为止，例如 https://example.com/v1。\n只写域名时会自动补上 /v1。\n\nRelayKey: [中转] 密钥\n自己搭的中转不需要密钥时可以留空。\n\nRelayModel: [中转] 模型名称\n按中转给的名称填写，必填。\n\nRelayFormat: [中转] 接口格式\n    ├ openai: OpenAI 格式（绝大多数中转）\n    └ anthropic: Claude 格式\n不确定就保持 openai。\n\nImageProvider: [画图] 用哪一家画图\n    ├ grok\n    ├ openai\n    ├ gemini\n    └ relay: 用上面中转的地址和密钥\n留空表示不画图。\n密钥用上面对应那一家的。\n对话模型需要支持工具调用。\n\nImageModel: [画图] 模型名称\n留空用默认。用 relay 画图时必填。\n\nSystemPrompt: [通用] 系统提示词\n留空用内置的。\n里面不要出现英文双引号。\n\nComposePrompt: [创作] 系统提示词\n写作工具里的「撰写」用。留空用内置的。\n里面不要出现英文双引号。\n输出格式的要求（正文加三条修改建议）会自动附在后面，不用写。\n\nVisionPrompt: [视觉智能] 系统提示词\n相机识图用。留空用内置的。\n里面不要出现英文双引号。\n\nMaxTokens: [通用] 回答最多多少 token\n留空由服务商决定（Claude 默认 16000）。\n\nTimeout: [通用] 最多等多少秒\n要等模型写完才会显示，画图更慢。\n范围 10 到 110，默认 60。\n\nPolicy: [通用] 请求模型时走哪个策略\n留空按你的规则自动选。\n连不上时，填你的代理策略组名称。\n\nAccountText: [设置页] 账号名处显示的文字\n可以用：{provider} 服务商、{model} 模型名、{balance} 余额。\n用「 · 」隔开成几段，哪一段的内容是空的，这一段就不显示。\n目前只有 DeepSeek 能查余额。\n\nEnableChat: [接管] Siri 对话\n    ├ 1: 用你的模型回答（默认）\n    └ 0: 原样交给千问\n\nEnableCompose: [接管] 写作工具里的「撰写」\n    ├ 1: 用你的模型来写（默认）\n    └ 0: 原样交给千问\n\nEnableVision: [接管] 视觉智能（相机识图）\n    ├ 1: 用你的模型识图（默认），模型必须能识图\n    └ 0: 原样交给千问\n\nEnableAccount: [接管] 设置页里的账号名\n    ├ 1: 显示「模型名 · 余额」（默认）\n    └ 0: 显示千问原来的账号\n\nLogLevel: [调试] 日志等级\n    ├ OFF: 关闭\n    ├ ERROR: 只记录错误\n    ├ WARN: 警告及以上（默认）\n    ├ INFO: 信息及以上\n    ├ DEBUG: 调试\n    └ ALL: 全部\n
+
+[Script]
+SiriLLM.request = type=http-request, pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$, requires-body=1, max-size=4194304, timeout=120, engine=webview, script-path=https://raw.githubusercontent.com/sucvvi/siri-llm-surge/main/SiriLLM.request.js, argument=Provider="{{{Provider}}}"&GrokKey="{{{GrokKey}}}"&GrokModel="{{{GrokModel}}}"&ClaudeKey="{{{ClaudeKey}}}"&ClaudeModel="{{{ClaudeModel}}}"&OpenAIKey="{{{OpenAIKey}}}"&OpenAIModel="{{{OpenAIModel}}}"&GeminiKey="{{{GeminiKey}}}"&GeminiModel="{{{GeminiModel}}}"&DeepSeekKey="{{{DeepSeekKey}}}"&DeepSeekModel="{{{DeepSeekModel}}}"&RelayURL="{{{RelayURL}}}"&RelayKey="{{{RelayKey}}}"&RelayModel="{{{RelayModel}}}"&RelayFormat="{{{RelayFormat}}}"&ImageProvider="{{{ImageProvider}}}"&ImageModel="{{{ImageModel}}}"&SystemPrompt="{{{SystemPrompt}}}"&ComposePrompt="{{{ComposePrompt}}}"&VisionPrompt="{{{VisionPrompt}}}"&MaxTokens="{{{MaxTokens}}}"&Timeout="{{{Timeout}}}"&Policy="{{{Policy}}}"&AccountText="{{{AccountText}}}"&EnableChat="{{{EnableChat}}}"&EnableCompose="{{{EnableCompose}}}"&EnableVision="{{{EnableVision}}}"&EnableAccount="{{{EnableAccount}}}"&LogLevel="{{{LogLevel}}}"
+SiriLLM.account = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$, timeout=30, engine=webview, script-path=https://raw.githubusercontent.com/sucvvi/siri-llm-surge/main/SiriLLM.account.js, argument=Provider="{{{Provider}}}"&GrokKey="{{{GrokKey}}}"&GrokModel="{{{GrokModel}}}"&ClaudeKey="{{{ClaudeKey}}}"&ClaudeModel="{{{ClaudeModel}}}"&OpenAIKey="{{{OpenAIKey}}}"&OpenAIModel="{{{OpenAIModel}}}"&GeminiKey="{{{GeminiKey}}}"&GeminiModel="{{{GeminiModel}}}"&DeepSeekKey="{{{DeepSeekKey}}}"&DeepSeekModel="{{{DeepSeekModel}}}"&RelayURL="{{{RelayURL}}}"&RelayKey="{{{RelayKey}}}"&RelayModel="{{{RelayModel}}}"&RelayFormat="{{{RelayFormat}}}"&ImageProvider="{{{ImageProvider}}}"&ImageModel="{{{ImageModel}}}"&SystemPrompt="{{{SystemPrompt}}}"&ComposePrompt="{{{ComposePrompt}}}"&VisionPrompt="{{{VisionPrompt}}}"&MaxTokens="{{{MaxTokens}}}"&Timeout="{{{Timeout}}}"&Policy="{{{Policy}}}"&AccountText="{{{AccountText}}}"&EnableChat="{{{EnableChat}}}"&EnableCompose="{{{EnableCompose}}}"&EnableVision="{{{EnableVision}}}"&EnableAccount="{{{EnableAccount}}}"&LogLevel="{{{LogLevel}}}"
+SiriLLM.image = type=http-request, pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$, binary-body-mode=1, timeout=30, engine=webview, script-path=https://raw.githubusercontent.com/sucvvi/siri-llm-surge/main/SiriLLM.image.js, argument=LogLevel="{{{LogLevel}}}"
+SiriLLM.web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, requires-body=1, max-size=262144, timeout=70, engine=webview, script-path=https://raw.githubusercontent.com/sucvvi/siri-llm-surge/main/SiriLLM.web.js, argument=Provider="{{{Provider}}}"&GrokKey="{{{GrokKey}}}"&GrokModel="{{{GrokModel}}}"&ClaudeKey="{{{ClaudeKey}}}"&ClaudeModel="{{{ClaudeModel}}}"&OpenAIKey="{{{OpenAIKey}}}"&OpenAIModel="{{{OpenAIModel}}}"&GeminiKey="{{{GeminiKey}}}"&GeminiModel="{{{GeminiModel}}}"&DeepSeekKey="{{{DeepSeekKey}}}"&DeepSeekModel="{{{DeepSeekModel}}}"&RelayURL="{{{RelayURL}}}"&RelayKey="{{{RelayKey}}}"&RelayModel="{{{RelayModel}}}"&RelayFormat="{{{RelayFormat}}}"&ImageProvider="{{{ImageProvider}}}"&ImageModel="{{{ImageModel}}}"&SystemPrompt="{{{SystemPrompt}}}"&ComposePrompt="{{{ComposePrompt}}}"&VisionPrompt="{{{VisionPrompt}}}"&MaxTokens="{{{MaxTokens}}}"&Timeout="{{{Timeout}}}"&Policy="{{{Policy}}}"&AccountText="{{{AccountText}}}"&EnableChat="{{{EnableChat}}}"&EnableCompose="{{{EnableCompose}}}"&EnableVision="{{{EnableVision}}}"&EnableAccount="{{{EnableAccount}}}"&LogLevel="{{{LogLevel}}}"
+SiriLLM.panel = type=generic, timeout=30, engine=webview, script-path=https://raw.githubusercontent.com/sucvvi/siri-llm-surge/main/SiriLLM.panel.js, argument=Provider="{{{Provider}}}"&GrokKey="{{{GrokKey}}}"&GrokModel="{{{GrokModel}}}"&ClaudeKey="{{{ClaudeKey}}}"&ClaudeModel="{{{ClaudeModel}}}"&OpenAIKey="{{{OpenAIKey}}}"&OpenAIModel="{{{OpenAIModel}}}"&GeminiKey="{{{GeminiKey}}}"&GeminiModel="{{{GeminiModel}}}"&DeepSeekKey="{{{DeepSeekKey}}}"&DeepSeekModel="{{{DeepSeekModel}}}"&RelayURL="{{{RelayURL}}}"&RelayKey="{{{RelayKey}}}"&RelayModel="{{{RelayModel}}}"&RelayFormat="{{{RelayFormat}}}"&ImageProvider="{{{ImageProvider}}}"&ImageModel="{{{ImageModel}}}"&SystemPrompt="{{{SystemPrompt}}}"&ComposePrompt="{{{ComposePrompt}}}"&VisionPrompt="{{{VisionPrompt}}}"&MaxTokens="{{{MaxTokens}}}"&Timeout="{{{Timeout}}}"&Policy="{{{Policy}}}"&AccountText="{{{AccountText}}}"&EnableChat="{{{EnableChat}}}"&EnableCompose="{{{EnableCompose}}}"&EnableVision="{{{EnableVision}}}"&EnableAccount="{{{EnableAccount}}}"&LogLevel="{{{LogLevel}}}"
+
+[Panel]
+SiriLLM = script-name=SiriLLM.panel, title="Siri 大模型", content="点面板上的刷新按钮，测试模型是否连通", style=info, update-interval=1
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+
+# Siri-LLM distribution: compiled Surge files, based on upstream 1.6.2.
+# Upstream author: baby (Yu9191). Continuation and Gemini drawing fixes: Rabbit-Spec.
+# Upstream source: https://github.com/githubdulong/Script/tree/master/BabyBackup/siri-llm
+# This distribution modifies the settings panel and module download paths.
+# This is not the upstream release. No API keys or user data are included.
+#
+# MIT License
+#
+# Copyright (c) 2026 baby (Yu9191)
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+#
+# Third-party notice: bundled @nsnanocat/util 2.7.5 by VirgilClyne (NSNanoCat), licensed Apache-2.0.
+# Third-party project: https://github.com/NSNanoCat/util
+#
+#                                  Apache License
+#                            Version 2.0, January 2004
+#                         http://www.apache.org/licenses/
+#
+#    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+#
+#    1. Definitions.
+#
+#       "License" shall mean the terms and conditions for use, reproduction,
+#       and distribution as defined by Sections 1 through 9 of this document.
+#
+#       "Licensor" shall mean the copyright owner or entity authorized by
+#       the copyright owner that is granting the License.
+#
+#       "Legal Entity" shall mean the union of the acting entity and all
+#       other entities that control, are controlled by, or are under common
+#       control with that entity. For the purposes of this definition,
+#       "control" means (i) the power, direct or indirect, to cause the
+#       direction or management of such entity, whether by contract or
+#       otherwise, or (ii) ownership of fifty percent (50%) or more of the
+#       outstanding shares, or (iii) beneficial ownership of such entity.
+#
+#       "You" (or "Your") shall mean an individual or Legal Entity
+#       exercising permissions granted by this License.
+#
+#       "Source" form shall mean the preferred form for making modifications,
+#       including but not limited to software source code, documentation
+#       source, and configuration files.
+#
+#       "Object" form shall mean any form resulting from mechanical
+#       transformation or translation of a Source form, including but
+#       not limited to compiled object code, generated documentation,
+#       and conversions to other media types.
+#
+#       "Work" shall mean the work of authorship, whether in Source or
+#       Object form, made available under the License, as indicated by a
+#       copyright notice that is included in or attached to the work
+#       (an example is provided in the Appendix below).
+#
+#       "Derivative Works" shall mean any work, whether in Source or Object
+#       form, that is based on (or derived from) the Work and for which the
+#       editorial revisions, annotations, elaborations, or other modifications
+#       represent, as a whole, an original work of authorship. For the purposes
+#       of this License, Derivative Works shall not include works that remain
+#       separable from, or merely link (or bind by name) to the interfaces of,
+#       the Work and Derivative Works thereof.
+#
+#       "Contribution" shall mean any work of authorship, including
+#       the original version of the Work and any modifications or additions
+#       to that Work or Derivative Works thereof, that is intentionally
+#       submitted to Licensor for inclusion in the Work by the copyright owner
+#       or by an individual or Legal Entity authorized to submit on behalf of
+#       the copyright owner. For the purposes of this definition, "submitted"
+#       means any form of electronic, verbal, or written communication sent
+#       to the Licensor or its representatives, including but not limited to
+#       communication on electronic mailing lists, source code control systems,
+#       and issue tracking systems that are managed by, or on behalf of, the
+#       Licensor for the purpose of discussing and improving the Work, but
+#       excluding communication that is conspicuously marked or otherwise
+#       designated in writing by the copyright owner as "Not a Contribution."
+#
+#       "Contributor" shall mean Licensor and any individual or Legal Entity
+#       on behalf of whom a Contribution has been received by Licensor and
+#       subsequently incorporated within the Work.
+#
+#    2. Grant of Copyright License. Subject to the terms and conditions of
+#       this License, each Contributor hereby grants to You a perpetual,
+#       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+#       copyright license to reproduce, prepare Derivative Works of,
+#       publicly display, publicly perform, sublicense, and distribute the
+#       Work and such Derivative Works in Source or Object form.
+#
+#    3. Grant of Patent License. Subject to the terms and conditions of
+#       this License, each Contributor hereby grants to You a perpetual,
+#       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+#       (except as stated in this section) patent license to make, have made,
+#       use, offer to sell, sell, import, and otherwise transfer the Work,
+#       where such license applies only to those patent claims licensable
+#       by such Contributor that are necessarily infringed by their
+#       Contribution(s) alone or by combination of their Contribution(s)
+#       with the Work to which such Contribution(s) was submitted. If You
+#       institute patent litigation against any entity (including a
+#       cross-claim or counterclaim in a lawsuit) alleging that the Work
+#       or a Contribution incorporated within the Work constitutes direct
+#       or contributory patent infringement, then any patent licenses
+#       granted to You under this License for that Work shall terminate
+#       as of the date such litigation is filed.
+#
+#    4. Redistribution. You may reproduce and distribute copies of the
+#       Work or Derivative Works thereof in any medium, with or without
+#       modifications, and in Source or Object form, provided that You
+#       meet the following conditions:
+#
+#       (a) You must give any other recipients of the Work or
+#           Derivative Works a copy of this License; and
+#
+#       (b) You must cause any modified files to carry prominent notices
+#           stating that You changed the files; and
+#
+#       (c) You must retain, in the Source form of any Derivative Works
+#           that You distribute, all copyright, patent, trademark, and
+#           attribution notices from the Source form of the Work,
+#           excluding those notices that do not pertain to any part of
+#           the Derivative Works; and
+#
+#       (d) If the Work includes a "NOTICE" text file as part of its
+#           distribution, then any Derivative Works that You distribute must
+#           include a readable copy of the attribution notices contained
+#           within such NOTICE file, excluding those notices that do not
+#           pertain to any part of the Derivative Works, in at least one
+#           of the following places: within a NOTICE text file distributed
+#           as part of the Derivative Works; within the Source form or
+#           documentation, if provided along with the Derivative Works; or,
+#           within a display generated by the Derivative Works, if and
+#           wherever such third-party notices normally appear. The contents
+#           of the NOTICE file are for informational purposes only and
+#           do not modify the License. You may add Your own attribution
+#           notices within Derivative Works that You distribute, alongside
+#           or as an addendum to the NOTICE text from the Work, provided
+#           that such additional attribution notices cannot be construed
+#           as modifying the License.
+#
+#       You may add Your own copyright statement to Your modifications and
+#       may provide additional or different license terms and conditions
+#       for use, reproduction, or distribution of Your modifications, or
+#       for any such Derivative Works as a whole, provided Your use,
+#       reproduction, and distribution of the Work otherwise complies with
+#       the conditions stated in this License.
+#
+#    5. Submission of Contributions. Unless You explicitly state otherwise,
+#       any Contribution intentionally submitted for inclusion in the Work
+#       by You to the Licensor shall be under the terms and conditions of
+#       this License, without any additional terms or conditions.
+#       Notwithstanding the above, nothing herein shall supersede or modify
+#       the terms of any separate license agreement you may have executed
+#       with Licensor regarding such Contributions.
+#
+#    6. Trademarks. This License does not grant permission to use the trade
+#       names, trademarks, service marks, or product names of the Licensor,
+#       except as required for reasonable and customary use in describing the
+#       origin of the Work and reproducing the content of the NOTICE file.
+#
+#    7. Disclaimer of Warranty. Unless required by applicable law or
+#       agreed to in writing, Licensor provides the Work (and each
+#       Contributor provides its Contributions) on an "AS IS" BASIS,
+#       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+#       implied, including, without limitation, any warranties or conditions
+#       of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+#       PARTICULAR PURPOSE. You are solely responsible for determining the
+#       appropriateness of using or redistributing the Work and assume any
+#       risks associated with Your exercise of permissions under this License.
+#
+#    8. Limitation of Liability. In no event and under no legal theory,
+#       whether in tort (including negligence), contract, or otherwise,
+#       unless required by applicable law (such as deliberate and grossly
+#       negligent acts) or agreed to in writing, shall any Contributor be
+#       liable to You for damages, including any direct, indirect, special,
+#       incidental, or consequential damages of any character arising as a
+#       result of this License or out of the use or inability to use the
+#       Work (including but not limited to damages for loss of goodwill,
+#       work stoppage, computer failure or malfunction, or any and all
+#       other commercial damages or losses), even if such Contributor
+#       has been advised of the possibility of such damages.
+#
+#    9. Accepting Warranty or Additional Liability. While redistributing
+#       the Work or Derivative Works thereof, You may choose to offer,
+#       and charge a fee for, acceptance of support, warranty, indemnity,
+#       or other liability obligations and/or rights consistent with this
+#       License. However, in accepting such obligations, You may act only
+#       on Your own behalf and on Your sole responsibility, not on behalf
+#       of any other Contributor, and only if You agree to indemnify,
+#       defend, and hold each Contributor harmless for any liability
+#       incurred by, or claims asserted against, such Contributor by reason
+#       of your accepting any such warranty or additional liability.
+#
+#    END OF TERMS AND CONDITIONS
+#
+#    APPENDIX: How to apply the Apache License to your work.
+#
+#       To apply the Apache License to your work, attach the following
+#       boilerplate notice, with the fields enclosed by brackets "[]"
+#       replaced with your own identifying information. (Don't include
+#       the brackets!)  The text should be enclosed in the appropriate
+#       comment syntax for the file format. We also recommend that a
+#       file or class name and description of purpose be included on the
+#       same "printed page" as the copyright notice for easier
+#       identification within third-party archives.
+#
+#    Copyright [yyyy] [name of copyright owner]
+#
+#    Licensed under the Apache License, Version 2.0 (the "License");
+#    you may not use this file except in compliance with the License.
+#    You may obtain a copy of the License at
+#
+#        http://www.apache.org/licenses/LICENSE-2.0
+#
+#    Unless required by applicable law or agreed to in writing, software
+#    distributed under the License is distributed on an "AS IS" BASIS,
+#    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#    See the License for the specific language governing permissions and
+#    limitations under the License.
